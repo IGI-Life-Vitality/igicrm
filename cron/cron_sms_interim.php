@@ -12,9 +12,9 @@ $data = $objComplaint->getComplaintSMSInterim();
 print_r($data);
 die;*/
 
-sendSMS('Dawn Testing', 'CTLE261202002', '03412250984');
-sendMail('Dawn Testing', 'dawngil08@gmai.com', 'CTLE261202002');
-die;
+// sendSMS('Dawn Testing', 'CTLE261202002', '03412250984');
+// sendMail('Dawn Testing', 'dawngil08@gmai.com', 'CTLE261202002');
+// die;
 $current_date = date('Y-m-d h:i:s');
 
 if(!empty($data)) {
