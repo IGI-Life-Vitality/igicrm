@@ -91,7 +91,8 @@
                                 <th >Customer Name</th>
                                 <th >Customer Email</th>
                                 <th >Response Number</th>
-                                <th >Current Date</th>
+                                <th >Date</th>
+                                <th >Time</th>
                                 <th >Days Since Complaint</th>
                                 <th >Type</th>
                             </tr>
@@ -204,7 +205,7 @@
                         $('#tblTable tbody').html(response.html);
                         $('#pagination').html(response.pagination);
                     } else {
-                        $('#tblTable tbody').html('<tr><td colspan="8">No data found</td></tr>');
+                        $('#tblTable tbody').html('<tr><td colspan="9">No data found</td></tr>');
                         $('#pagination').empty();
                     }
                 }

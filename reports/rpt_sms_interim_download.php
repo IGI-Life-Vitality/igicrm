@@ -80,7 +80,8 @@
             <th align="center">Customer Name</th>
             <th align="center">Customer Email</th>
             <th align="center">Response Number</th>
-            <th align="center">Current Date</th>
+            <th align="center">Date</th>
+            <th align="center">Time</th>
             <th align="center">Days Since Complaint</th>
             <th align="center">Type</th>
         </tr>
@@ -90,6 +91,9 @@
         <?php
         $i = 1;
         foreach ($smsDetails as $row):
+            $currentDate = !empty($row['current_date']) ? $row['current_date'] : '';
+            $dateOnly    = $currentDate !== '' ? substr($currentDate, 0, 10) : '';
+            $timeOnly    = (strlen($currentDate) > 10) ? substr($currentDate, 11) : '';
         ?>
         <tr>
             <td align="center"><?php echo $i++; ?></td>
@@ -98,7 +102,8 @@
             <td align="center"><?php echo $row['customer_name']; ?></td>
             <td align="center"><?php echo $row['customer_email']; ?></td>
             <td align="center"><?php echo $row['response_number']; ?></td>
-            <td align="center"><?php echo $row['current_date']; ?></td>
+            <td align="center"><?php echo $dateOnly; ?></td>
+            <td align="center"><?php echo $timeOnly; ?></td>
             <td align="center"><?php echo $row['days_since_complaint']; ?></td>
             <td align="center"><?php echo $row['type']; ?></td>
         </tr>
@@ -107,7 +112,7 @@
 
     <!-- <tfoot>
         <tr class="tblFoot">
-            <td colspan="8" align="center">
+            <td colspan="10" align="center">
                 <b>Total Records:</b> <?php echo count($smsDetails); ?>
             </td>
         </tr>

@@ -1946,6 +1946,10 @@ if(isset($_POST))
         if (!empty($result)) {
             $rows = '';
             foreach ($result as $row) {
+                $currentDate = !empty($row['current_date']) ? $row['current_date'] : '';
+                $dateOnly    = $currentDate !== '' ? substr($currentDate, 0, 10) : '';
+                $timeOnly    = (strlen($currentDate) > 10) ? substr($currentDate, 11) : '';
+
                 $rows .= '
                         <tr>
                             <td>'.htmlspecialchars($row['source']).'</td>
@@ -1953,7 +1957,8 @@ if(isset($_POST))
                             <td>'.htmlspecialchars($row['customer_name']).'</td>
                             <td>'.htmlspecialchars($row['customer_email']).'</td>
                             <td>'.htmlspecialchars($row['response_number']).'</td>
-                            <td>'.htmlspecialchars($row['current_date']).'</td>
+                            <td>'.htmlspecialchars($dateOnly).'</td>
+                            <td>'.htmlspecialchars($timeOnly).'</td>
                             <td>'.htmlspecialchars($row['days_since_complaint']).'</td>
                             <td>'.htmlspecialchars($row['type']).'</td>
                         </tr>';
@@ -2015,7 +2020,7 @@ if(isset($_POST))
         } else {
             echo json_encode([
                 'status' => 'error',
-                'html' => '<tr><td colspan="8">No data found</td></tr>',
+                'html' => '<tr><td colspan="9">No data found</td></tr>',
                 'pagination' => ''
             ]);
         }
