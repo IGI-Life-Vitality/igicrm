@@ -359,7 +359,7 @@
             <div class="col-md-12">
                 <div class="col-md-11">
                     <div class="form-group">
-                        <label>Address Correspondence<span style="color: red;">*</span></label>
+                        <label>Address Correspondence</label>
                         <textarea rows="6" placeholder="Enter Address" id="txtCorrespondenceAddressC" name="txtCorrespondenceAddressC" class="form-control"></textarea>
                         <div class="input-error form-control-input" style="color: Red; display: none;">Correspondence Address is required</div>
                     </div>
@@ -972,24 +972,6 @@
             //$('#txtUserId').parents('.control-group').addClass('success');
             $('#ddlComplaintTypeC').parent().find('.select2-container--default').show().removeClass('error-val');
             $('#ddlComplaintTypeC').parent().find('.input-error').hide();
-        }
-
-        if($('#txtCorrespondenceAddressC').val() == "") 
-        {
-            $('#txtCorrespondenceAddressC').addClass('error-val');
-            $('#txtCorrespondenceAddressC').parent().find('.input-error').show().css('display', 'inline-block');
-
-            if (!hasFocus) {
-                $('#txtCorrespondenceAddressC').focus();
-                hasFocus = true;
-            }
-            errCount++;
-        }
-        else 
-        {
-            $('#txtCorrespondenceAddressC').removeClass('error-val');
-            //$('#txtUserId').parents('.control-group').addClass('success');
-            $('#txtCorrespondenceAddressC').parent().find('.input-error').hide();
         }
 
         // if($('#txtEmailC').val() != '' && email.test($('#txtEmailC').val()) == false) 

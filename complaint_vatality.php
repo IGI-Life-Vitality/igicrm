@@ -209,7 +209,7 @@
                 </div>
                 <div class="col-md-3">
                     <div class="form-group">
-                        <label>City</label>
+                        <label>City<span style="color: red;">*</span></label>
                         <select class="form-control default-select2" id="cityLV" name="cityLV">
                             <option value="" selected="selected" disabled="disabled">Select City</option>
                             <?php $cities = $objProd->GetCity(0); ?>
@@ -224,7 +224,7 @@
             <div class="col-md-12">
                 <div class="col-md-3">
                     <div class="form-group">
-                        <label>Region</label>
+                        <label>Region<span style="color: red;">*</span></label>
                         <select class="form-control" id="ddlRegionV" name="ddlRegionV">
                             <option value="" selected="selected" disabled="disabled">Select Region</option>
                             <option value="south" >South</option>
@@ -356,7 +356,7 @@
             <div class="col-md-12">
                 <div class="col-md-11">
                     <div class="form-group">
-                        <label>Address Correspondence<span style="color: red;">*</span></label>
+                        <label>Address Correspondence</label>
                         <textarea rows="6" placeholder="Enter Address" id="txtCorrespondenceAddressV" name="txtCorrespondenceAddressV" class="form-control"></textarea>
                         <div class="input-error form-control-input" style="color: Red; display: none;">Correspondence Address is required</div>
                     </div>
@@ -1025,22 +1025,40 @@
             $('#txtResidenceAddressV').parent().find('.input-error').hide();
         }
 
-        if($('#txtCorrespondenceAddressV').val() == "") 
+        if($('#cityLV').val() == null || $('#cityLV').val() == '') 
         {
-            $('#txtCorrespondenceAddressV').addClass('error-val');
-            $('#txtCorrespondenceAddressV').parent().find('.input-error').show().css('display', 'inline-block');
+            $('#cityLV').addClass('error-val');
+            $('#cityLV').parent().find('.input-error').show().css('display', 'inline-block');
+            $('#cityLV').parent().find('.select2-container--default').show().addClass('error-val');
 
             if (!hasFocus) {
-                $('#txtCorrespondenceAddressV').focus();
+                $('#cityLV').focus();
                 hasFocus = true;
             }
             errCount++;
         }
         else 
         {
-            $('#txtCorrespondenceAddressV').removeClass('error-val');
-            //$('#txtCorrespondenceAddressV').parents('.control-group').addClass('success');
-            $('#txtCorrespondenceAddressV').parent().find('.input-error').hide();
+            $('#cityLV').removeClass('error-val');
+            $('#cityLV').parent().find('.select2-container--default').show().removeClass('error-val');
+            $('#cityLV').parent().find('.input-error').hide();
+        }
+
+        if($('#ddlRegionV').val() == null || $('#ddlRegionV').val() == '') 
+        {
+            $('#ddlRegionV').addClass('error-val');
+            $('#ddlRegionV').parent().find('.input-error').show().css('display', 'inline-block');
+
+            if (!hasFocus) {
+                $('#ddlRegionV').focus();
+                hasFocus = true;
+            }
+            errCount++;
+        }
+        else 
+        {
+            $('#ddlRegionV').removeClass('error-val');
+            $('#ddlRegionV').parent().find('.input-error').hide();
         }
 
         if($('#txtEmailV').val() == '' ) 
