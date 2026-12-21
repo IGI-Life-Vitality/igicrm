@@ -145,7 +145,7 @@ if(isset($_POST))
         $eb .= "Currently Assigned to : " . $agent."<br/><br/>";
         $eb .= "Complaint Type        : " . $complaint_type."<br/><br/>";
         $eb .= "Severity Level        : " . $priority."<br/><br/>";
-        $eb .= "Problem Description   : " . $desc."<br/><br/>";
+        $eb .= "Problem Description   : " . $description."<br/><br/>";
         $eb .= "Sincerely,<br/><br/>";
         $eb .= "Service Desk <br/>";
         $eb .= "IGI Life";
@@ -155,64 +155,84 @@ if(isset($_POST))
         {
             if($response > 0)
             {
-                // if($email == '')
-                // {
-                //     $email = "haroon.saeed@m3tech.com.pk";
-                // }
+                if($email == '')
+                {
+                    $email = "haroon.saeed@m3tech.com.pk";
+                }
 
-                // $sb ="Dear Customer,<br/><br/>Thank you for contacting IGI Life Insurance. Your complaint has been registered and is in process. Your complaint reference No is:<b> $comp_num</b>, which should be used for further communication with respect to your complaint.<br /><br/>We look forward to serving you better and for any further assistance, you are welcome to contact our call center on UAN: <b>021-111 111 711</b> <br /><br /><br />";
-                // $sb .= "Best Regards,<br /><br />";
-                // $sb .= "Customer Experience and Conservation Department<br/><br />";
-                // $sb .= "Email: services.life@igi.com.pk : Web: www.igilife.com.pk, UAN Number: 021-111-111-711";
+                $sb ="Dear Customer,<br/><br/>Thank you for contacting IGI Life Insurance. Your complaint has been registered and is in process. Your complaint reference No is:<b> $comp_num</b>, which should be used for further communication with respect to your complaint.<br /><br/>We look forward to serving you better and for any further assistance, you are welcome to contact our call center on UAN: <b>021-111 111 711</b> <br /><br /><br />";
+                $sb .= "Best Regards,<br /><br />";
+                $sb .= "Customer Experience and Conservation Department<br/><br />";
+                $sb .= "Email: services.life@igi.com.pk : Web: www.igilife.com.pk, UAN Number: 021-111-111-711";
 
-                // $setmail      = $objComplaint->setemail($email,$cc_emails,$subject,$sb);
-                // $setmailUser  = $objComplaint->setemail($user_mail,$cc_emails,$subject,$eb);
-                // try
-                // {
-                //     $mail = new PHPMailer(true);
+                $setmail      = $objComplaint->setemail($email,$cc_emails,$subject,$sb);
+                $setmailUser  = $objComplaint->setemail($user_mail,$cc_emails,$subject,$eb);
+                try
+                {
+                    $mail = new PHPMailer(true);
 
-                //     $mail->Host = $email_host; 
-                //     $mail->SMTPAuth = true;
-                //     $mail->Username = $email_username;
-                //     $mail->Password = $email_password;
-                //     $mail->SMTPSecure = 'ssl';
-                //     $mail->Port = $port;
-                //     $mail->SMTPDebug = 1;
+                    $mail->isSMTP();
+                    $mail->Host = $email_host; 
+                    $mail->SMTPAuth = true;
+                    $mail->Username = $email_username;
+                    $mail->Password = $email_password;
+                    $mail->SMTPSecure = isset($email_secure) ? $email_secure : '';
+                    $mail->Port = $port;
+                    $mail->SMTPAutoTLS = false;
+                    $mail->SMTPDebug = 0;
+                    $mail->CharSet = 'UTF-8';
 
-                //     $subject = "IGI Complaint";
-                //     $mail2 = clone $mail;
+                    $subject = "IGI Complaint";
+                    $mail2 = clone $mail;
 
-                //     $mail->setFrom($email_username, $cname);
-                //     $mail->addAddress($email);
-                //     $mail->isHTML(true);
+                    $mail->setFrom($email_username, $cname);
+                    $mail->addAddress($email);
+                    $mail->isHTML(true);
 
-                //     $mail->Subject = $subject;
-                //     $mail->Body    = $sb;
+                    $mail->Subject = $subject;
+                    $mail->Body    = $sb;
 
-                //     $mail->send();
-                //     `echo "email send successfully|$email|$sb" >> /tmp/email_complaint.log`;
-            
-                //     $mail2->addAddress($user_mail);
-                //     $mail2->isHTML(true);
+                    $customerSent = $mail->send();
+                    if($customerSent)
+                    {
+                        error_log("complaint email sent (customer)|$email|$comp_num");
+                    }
+                    else
+                    {
+                        error_log("complaint email failed (customer)|$email|$comp_num|" . $mail->ErrorInfo);
+                    }
 
-                //     $mail2->Subject = $subject;
-                //     $mail2->Body    = $eb;
+                    if(!empty($user_mail))
+                    {
+                        $mail2->setFrom($email_username, $cname);
+                        $mail2->addAddress($user_mail);
+                        $mail2->isHTML(true);
 
-                //     if($mail2->send()) 
-                //     {
-                //         `echo "email send successfully|$user_mail|$eb" >> /tmp/email_complaint.log`;
-                //     }
-                //     else
-                //     {
-                //         `echo "email send failed|$email" >> /tmp/email_complaint.log`;
-                //     }
-                // }
-                // catch (phpmailerException $e) 
-                // {
-                // }
-                // catch (Exception $e) 
-                // {
-                // }
+                        $mail2->Subject = $subject;
+                        $mail2->Body    = $eb;
+
+                        if($mail2->send()) 
+                        {
+                            error_log("complaint email sent (assignee)|$user_mail|$comp_num");
+                        }
+                        else
+                        {
+                            error_log("complaint email failed (assignee)|$user_mail|$comp_num|" . $mail2->ErrorInfo);
+                        }
+                    }
+                    else
+                    {
+                        error_log("complaint email skipped (assignee missing)|$comp_num");
+                    }
+                }
+                catch (phpmailerException $e) 
+                {
+                    error_log("complaint email exception|$comp_num|" . $e->getMessage());
+                }
+                catch (Exception $e) 
+                {
+                    error_log("complaint email exception|$comp_num|" . $e->getMessage());
+                }
             }
         }
 
@@ -579,42 +599,42 @@ if(isset($_POST))
                 {
                     $mail = new PHPMailer(true);
 
-                    //$mail->isSMTP();                                          // Set mailer to use SMTP
+                    $mail->isSMTP();
                     $mail->Host = $email_host; 
-                    $mail->SMTPAuth = true;                                     // Enable SMTP authentication
-                    //$mail->Username = 'services.life@igi.com.pk';              // SMTP username
+                    $mail->SMTPAuth = true;
                     $mail->Username = $email_username;
-                    $mail->Password = $email_password;                              // SMTP password
-                    $mail->SMTPSecure = 'ssl';                                  // Enable TLS encryption, `ssl` also accepted
-                    $mail->Port = $port;                                           // TCP port to connect to*/
+                    $mail->Password = $email_password;
+                    $mail->SMTPSecure = isset($email_secure) ? $email_secure : '';
+                    $mail->Port = $port;
+                    $mail->SMTPAutoTLS = false;
                     $mail->SMTPDebug = 0;
+                    $mail->CharSet = 'UTF-8';
 
-                    //$to_email = "atif.rehman@m3tech.com.pk";
-                    //$to_email = "haroon.ssuet@gmail.com";
-                    //$cc_emails = "abdullah.qamar@m3tech.com.pk";
                     $subject = "IGI Complaint";
-                    //$mail2 = clone $mail;
 
                     $mail->setFrom($email_username, $cname);
-                    $mail->addAddress($cumtomer_email);                   // Add a recipient
-                    //$mail->addCC($cc_emails);
-                    $mail->isHTML(true);                                        // Set email format to HTML
+                    $mail->addAddress($cumtomer_email);
+                    $mail->isHTML(true);
 
                     $mail->Subject = $subject;
                     $mail->Body    = $sb;
 
-                    /*haron*/
-                    $mail->send();
-                    `echo "email send successfully|$email|$sb" >> /tmp/email_complaint.log`;
-                    /*haroon*/
+                    if($mail->send())
+                    {
+                        error_log("complaint resolved email sent|$cumtomer_email|$complaint_num|$cmode");
+                    }
+                    else
+                    {
+                        error_log("complaint resolved email failed|$cumtomer_email|$complaint_num|$cmode|" . $mail->ErrorInfo);
+                    }
                 }
                 catch (phpmailerException $e) 
                 {
-                     // $e->errorMessage();
+                    error_log("complaint resolved email exception|$complaint_num|$cmode|" . $e->getMessage());
                 }
                 catch (Exception $e) 
                 {
-                     //$e->getMessage();
+                    error_log("complaint resolved email exception|$complaint_num|$cmode|" . $e->getMessage());
                 }
             }
 
@@ -660,42 +680,42 @@ if(isset($_POST))
                 {
                     $mail = new PHPMailer(true);
 
-                    //$mail->isSMTP();                                          // Set mailer to use SMTP
+                    $mail->isSMTP();
                     $mail->Host = $email_host; 
-                    $mail->SMTPAuth = true;                                     // Enable SMTP authentication
-                    //$mail->Username = 'services.life@igi.com.pk';              // SMTP username
+                    $mail->SMTPAuth = true;
                     $mail->Username = $email_username;
-                    $mail->Password = $email_password;                              // SMTP password
-                    $mail->SMTPSecure = 'ssl';                                  // Enable TLS encryption, `ssl` also accepted
-                    $mail->Port = $port;                                           // TCP port to connect to*/
+                    $mail->Password = $email_password;
+                    $mail->SMTPSecure = isset($email_secure) ? $email_secure : '';
+                    $mail->Port = $port;
+                    $mail->SMTPAutoTLS = false;
                     $mail->SMTPDebug = 0;
+                    $mail->CharSet = 'UTF-8';
 
-                    //$to_email = "atif.rehman@m3tech.com.pk";
-                    //$to_email = "haroon.ssuet@gmail.com";
-                    //$cc_emails = "abdullah.qamar@m3tech.com.pk";
                     $subject = "IGI Complaint";
-                    //$mail2 = clone $mail;
 
                     $mail->setFrom($email_username, $cname);
-                    $mail->addAddress($cumtomer_email);                   // Add a recipient
-                    //$mail->addCC($cc_emails);
-                    $mail->isHTML(true);                                        // Set email format to HTML
+                    $mail->addAddress($cumtomer_email);
+                    $mail->isHTML(true);
 
                     $mail->Subject = $subject;
                     $mail->Body    = $sb;
 
-                    /*haron*/
-                    $mail->send();
-                    `echo "email send successfully|$email|$sb" >> /tmp/email_complaint.log`;
-                    /*haroon*/
+                    if($mail->send())
+                    {
+                        error_log("complaint resolved email sent|$cumtomer_email|$complaint_num|$cmode");
+                    }
+                    else
+                    {
+                        error_log("complaint resolved email failed|$cumtomer_email|$complaint_num|$cmode|" . $mail->ErrorInfo);
+                    }
                 }
                 catch (phpmailerException $e) 
                 {
-                   // $e->errorMessage();
+                    error_log("complaint resolved email exception|$complaint_num|$cmode|" . $e->getMessage());
                 }
                 catch (Exception $e) 
                 {
-                   // $e->getMessage();
+                    error_log("complaint resolved email exception|$complaint_num|$cmode|" . $e->getMessage());
                 }
             }
             echo $result;
@@ -735,42 +755,42 @@ if(isset($_POST))
                 {
                     $mail = new PHPMailer(true);
 
-                    //$mail->isSMTP();                                          // Set mailer to use SMTP
+                    $mail->isSMTP();
                     $mail->Host = $email_host; 
-                    $mail->SMTPAuth = true;                                     // Enable SMTP authentication
-                    //$mail->Username = 'services.life@igi.com.pk';              // SMTP username
+                    $mail->SMTPAuth = true;
                     $mail->Username = $email_username;
-                    $mail->Password = $email_password;                              // SMTP password
-                    $mail->SMTPSecure = 'ssl';                                  // Enable TLS encryption, `ssl` also accepted
-                    $mail->Port = $port;                                           // TCP port to connect to*/
+                    $mail->Password = $email_password;
+                    $mail->SMTPSecure = isset($email_secure) ? $email_secure : '';
+                    $mail->Port = $port;
+                    $mail->SMTPAutoTLS = false;
                     $mail->SMTPDebug = 0;
+                    $mail->CharSet = 'UTF-8';
 
-                    //$to_email = "atif.rehman@m3tech.com.pk";
-                    //$to_email = "haroon.ssuet@gmail.com";
-                    //$cc_emails = "abdullah.qamar@m3tech.com.pk";
                     $subject = "IGI Complaint";
-                    //$mail2 = clone $mail;
 
                     $mail->setFrom($email_username, $cname);
-                    $mail->addAddress($cumtomer_email);                   // Add a recipient
-                    //$mail->addCC($cc_emails);
-                    $mail->isHTML(true);                                        // Set email format to HTML
+                    $mail->addAddress($cumtomer_email);
+                    $mail->isHTML(true);
 
                     $mail->Subject = $subject;
                     $mail->Body    = $sb;
 
-                    /*haron*/
-                    $mail->send();
-                    `echo "email send successfully|$email|$sb" >> /tmp/email_complaint.log`;
-                    /*haroon*/
+                    if($mail->send())
+                    {
+                        error_log("complaint resolved email sent|$cumtomer_email|$complaint_num|$cmode");
+                    }
+                    else
+                    {
+                        error_log("complaint resolved email failed|$cumtomer_email|$complaint_num|$cmode|" . $mail->ErrorInfo);
+                    }
                 }
                 catch (phpmailerException $e) 
                 {
-                   //  $e->errorMessage();
+                    error_log("complaint resolved email exception|$complaint_num|$cmode|" . $e->getMessage());
                 }
                 catch (Exception $e) 
                 {
-                   //  $e->getMessage();
+                    error_log("complaint resolved email exception|$complaint_num|$cmode|" . $e->getMessage());
                 }
             }
             echo $result;
@@ -815,39 +835,39 @@ if(isset($_POST))
                 {
                     $mail = new PHPMailer(true);
 
-                    //$mail->isSMTP();                                          // Set mailer to use SMTP
+                    $mail->isSMTP();
                     $mail->Host = $email_host; 
-                    $mail->SMTPAuth = true;                                     // Enable SMTP authentication
-                    //$mail->Username = 'services.life@igi.com.pk';              // SMTP username
+                    $mail->SMTPAuth = true;
                     $mail->Username = $email_username;
-                    $mail->Password = $email_password;                              // SMTP password
-                    $mail->SMTPSecure = 'ssl';                                  // Enable TLS encryption, `ssl` also accepted
-                    $mail->Port = $port;                                           // TCP port to connect to*/
+                    $mail->Password = $email_password;
+                    $mail->SMTPSecure = isset($email_secure) ? $email_secure : '';
+                    $mail->Port = $port;
+                    $mail->SMTPAutoTLS = false;
                     $mail->SMTPDebug = 0;
+                    $mail->CharSet = 'UTF-8';
 
-                    //$to_email = "atif.rehman@m3tech.com.pk";
-                    //$to_email = "haroon.ssuet@gmail.com";
-                    //$cc_emails = "abdullah.qamar@m3tech.com.pk";
                     $subject = "IGI Complaint";
-                    //$mail2 = clone $mail;
 
                     $mail->setFrom($email_username, $cname);
-                    $mail->addAddress($cumtomer_email);                   // Add a recipient
-                    //$mail->addCC($cc_emails);
-                    $mail->isHTML(true);                                        // Set email format to HTML
+                    $mail->addAddress($cumtomer_email);
+                    $mail->isHTML(true);
 
                     $mail->Subject = $subject;
                     $mail->Body    = $sb;
 
-                    /*haron*/
-                    $mail->send();
-                    `echo "email send successfully|$email|$sb" >> /tmp/email_complaint.log`;
-                    /*haroon*/
+                    if($mail->send())
+                    {
+                        error_log("complaint resolved email sent|$cumtomer_email|$complaint_num|$cmode");
+                    }
+                    else
+                    {
+                        error_log("complaint resolved email failed|$cumtomer_email|$complaint_num|$cmode|" . $mail->ErrorInfo);
+                    }
                 }
                 catch (phpmailerException $e) {
-                  //  $e->errorMessage();
-                }catch (Exception $e) {
-                  //  $e->getMessage();
+                    error_log("complaint resolved email exception|$complaint_num|$cmode|" . $e->getMessage());
+                } catch (Exception $e) {
+                    error_log("complaint resolved email exception|$complaint_num|$cmode|" . $e->getMessage());
                 }
             }
 
@@ -890,42 +910,42 @@ if(isset($_POST))
                 {
                     $mail = new PHPMailer(true);
 
-                    //$mail->isSMTP();                                          // Set mailer to use SMTP
+                    $mail->isSMTP();
                     $mail->Host = $email_host; 
-                    $mail->SMTPAuth = true;                                     // Enable SMTP authentication
-                    //$mail->Username = 'services.life@igi.com.pk';              // SMTP username
+                    $mail->SMTPAuth = true;
                     $mail->Username = $email_username;
-                    $mail->Password = $email_password;                              // SMTP password
-                    $mail->SMTPSecure = 'ssl';                                  // Enable TLS encryption, `ssl` also accepted
-                    $mail->Port = $port;                                           // TCP port to connect to*/
+                    $mail->Password = $email_password;
+                    $mail->SMTPSecure = isset($email_secure) ? $email_secure : '';
+                    $mail->Port = $port;
+                    $mail->SMTPAutoTLS = false;
                     $mail->SMTPDebug = 0;
+                    $mail->CharSet = 'UTF-8';
 
-                    //$to_email = "atif.rehman@m3tech.com.pk";
-                    //$to_email = "haroon.ssuet@gmail.com";
-                    //$cc_emails = "abdullah.qamar@m3tech.com.pk";
                     $subject = "IGI Complaint";
-                    //$mail2 = clone $mail;
 
                     $mail->setFrom($email_username, $cname);
-                    $mail->addAddress($cumtomer_email);                   // Add a recipient
-                    //$mail->addCC($cc_emails);
-                    $mail->isHTML(true);                                        // Set email format to HTML
+                    $mail->addAddress($cumtomer_email);
+                    $mail->isHTML(true);
 
                     $mail->Subject = $subject;
                     $mail->Body    = $sb;
 
-                    /*haron*/
-                    $mail->send();
-                    `echo "email send successfully|$email|$sb" >> /tmp/email_complaint.log`;
-                    /*haroon*/
+                    if($mail->send())
+                    {
+                        error_log("complaint resolved email sent|$cumtomer_email|$complaint_num|$cmode");
+                    }
+                    else
+                    {
+                        error_log("complaint resolved email failed|$cumtomer_email|$complaint_num|$cmode|" . $mail->ErrorInfo);
+                    }
                 }
                 catch (phpmailerException $e) 
                 {
-                   //  $e->errorMessage();
+                    error_log("complaint resolved email exception|$complaint_num|$cmode|" . $e->getMessage());
                 }
                 catch (Exception $e) 
                 {
-                   //  $e->getMessage();
+                    error_log("complaint resolved email exception|$complaint_num|$cmode|" . $e->getMessage());
                 }
             }
 
@@ -966,39 +986,39 @@ if(isset($_POST))
                     {
                         $mail = new PHPMailer(true);
 
-                        //$mail->isSMTP();                                          // Set mailer to use SMTP
+                        $mail->isSMTP();
                         $mail->Host = $email_host; 
-                        $mail->SMTPAuth = true;                                     // Enable SMTP authentication
-                        //$mail->Username = 'services.life@igi.com.pk';              // SMTP username
+                        $mail->SMTPAuth = true;
                         $mail->Username = $email_username;
-                        $mail->Password = $email_password;                              // SMTP password
-                        $mail->SMTPSecure = 'ssl';                                  // Enable TLS encryption, `ssl` also accepted
-                        $mail->Port = $port;                                           // TCP port to connect to*/
+                        $mail->Password = $email_password;
+                        $mail->SMTPSecure = isset($email_secure) ? $email_secure : '';
+                        $mail->Port = $port;
+                        $mail->SMTPAutoTLS = false;
                         $mail->SMTPDebug = 0;
+                        $mail->CharSet = 'UTF-8';
 
-                        //$to_email = "atif.rehman@m3tech.com.pk";
-                        //$to_email = "haroon.ssuet@gmail.com";
-                        //$cc_emails = "abdullah.qamar@m3tech.com.pk";
                         $subject = "IGI Complaint";
-                        //$mail2 = clone $mail;
 
                         $mail->setFrom($email_username, $cname);
-                        $mail->addAddress($cumtomer_email);                   // Add a recipient
-                        //$mail->addCC($cc_emails);
-                        $mail->isHTML(true);                                        // Set email format to HTML
+                        $mail->addAddress($cumtomer_email);
+                        $mail->isHTML(true);
 
                         $mail->Subject = $subject;
                         $mail->Body    = $sb;
 
-                        /*haron*/
-                        $mail->send();
-                        `echo "email send successfully|$email|$sb" >> /tmp/email_complaint.log`;
-                        /*haroon*/
+                        if($mail->send())
+                        {
+                            error_log("complaint resolved email sent|$cumtomer_email|$complaint_num|$cmode");
+                        }
+                        else
+                        {
+                            error_log("complaint resolved email failed|$cumtomer_email|$complaint_num|$cmode|" . $mail->ErrorInfo);
+                        }
                     }
                     catch (phpmailerException $e) {
-                      //  $e->errorMessage();
-                    }catch (Exception $e) {
-                       // $e->getMessage();
+                        error_log("complaint resolved email exception|$complaint_num|$cmode|" . $e->getMessage());
+                    } catch (Exception $e) {
+                        error_log("complaint resolved email exception|$complaint_num|$cmode|" . $e->getMessage());
                     }
             }
             echo $result;
