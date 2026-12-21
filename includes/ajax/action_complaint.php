@@ -172,13 +172,11 @@ if(isset($_POST))
                     $mail = new PHPMailer(true);
 
                     $mail->isSMTP();
-                    $mail->Host = $email_host; 
-                    $mail->SMTPAuth = true;
-                    $mail->Username = $email_username;
-                    $mail->Password = $email_password;
-                    $mail->SMTPSecure = isset($email_secure) ? $email_secure : '';
-                    $mail->Port = $port;
+                    $mail->Host       = $email_host;
+                    $mail->SMTPAuth   = false;
+                    $mail->SMTPSecure = "";
                     $mail->SMTPAutoTLS = false;
+                    $mail->Port       = $port;
                     $mail->SMTPDebug = 0;
                     $mail->CharSet = 'UTF-8';
 
@@ -600,13 +598,11 @@ if(isset($_POST))
                     $mail = new PHPMailer(true);
 
                     $mail->isSMTP();
-                    $mail->Host = $email_host; 
-                    $mail->SMTPAuth = true;
-                    $mail->Username = $email_username;
-                    $mail->Password = $email_password;
-                    $mail->SMTPSecure = isset($email_secure) ? $email_secure : '';
-                    $mail->Port = $port;
+                    $mail->Host       = $email_host;
+                    $mail->SMTPAuth   = false;
+                    $mail->SMTPSecure = "";
                     $mail->SMTPAutoTLS = false;
+                    $mail->Port       = $port;
                     $mail->SMTPDebug = 0;
                     $mail->CharSet = 'UTF-8';
 
@@ -681,13 +677,11 @@ if(isset($_POST))
                     $mail = new PHPMailer(true);
 
                     $mail->isSMTP();
-                    $mail->Host = $email_host; 
-                    $mail->SMTPAuth = true;
-                    $mail->Username = $email_username;
-                    $mail->Password = $email_password;
-                    $mail->SMTPSecure = isset($email_secure) ? $email_secure : '';
-                    $mail->Port = $port;
+                    $mail->Host       = $email_host;
+                    $mail->SMTPAuth   = false;
+                    $mail->SMTPSecure = "";
                     $mail->SMTPAutoTLS = false;
+                    $mail->Port       = $port;
                     $mail->SMTPDebug = 0;
                     $mail->CharSet = 'UTF-8';
 
@@ -756,13 +750,11 @@ if(isset($_POST))
                     $mail = new PHPMailer(true);
 
                     $mail->isSMTP();
-                    $mail->Host = $email_host; 
-                    $mail->SMTPAuth = true;
-                    $mail->Username = $email_username;
-                    $mail->Password = $email_password;
-                    $mail->SMTPSecure = isset($email_secure) ? $email_secure : '';
-                    $mail->Port = $port;
+                    $mail->Host       = $email_host;
+                    $mail->SMTPAuth   = false;
+                    $mail->SMTPSecure = "";
                     $mail->SMTPAutoTLS = false;
+                    $mail->Port       = $port;
                     $mail->SMTPDebug = 0;
                     $mail->CharSet = 'UTF-8';
 
@@ -836,13 +828,11 @@ if(isset($_POST))
                     $mail = new PHPMailer(true);
 
                     $mail->isSMTP();
-                    $mail->Host = $email_host; 
-                    $mail->SMTPAuth = true;
-                    $mail->Username = $email_username;
-                    $mail->Password = $email_password;
-                    $mail->SMTPSecure = isset($email_secure) ? $email_secure : '';
-                    $mail->Port = $port;
+                    $mail->Host       = $email_host;
+                    $mail->SMTPAuth   = false;
+                    $mail->SMTPSecure = "";
                     $mail->SMTPAutoTLS = false;
+                    $mail->Port       = $port;
                     $mail->SMTPDebug = 0;
                     $mail->CharSet = 'UTF-8';
 
@@ -911,13 +901,11 @@ if(isset($_POST))
                     $mail = new PHPMailer(true);
 
                     $mail->isSMTP();
-                    $mail->Host = $email_host; 
-                    $mail->SMTPAuth = true;
-                    $mail->Username = $email_username;
-                    $mail->Password = $email_password;
-                    $mail->SMTPSecure = isset($email_secure) ? $email_secure : '';
-                    $mail->Port = $port;
+                    $mail->Host       = $email_host;
+                    $mail->SMTPAuth   = false;
+                    $mail->SMTPSecure = "";
                     $mail->SMTPAutoTLS = false;
+                    $mail->Port       = $port;
                     $mail->SMTPDebug = 0;
                     $mail->CharSet = 'UTF-8';
 
@@ -987,13 +975,11 @@ if(isset($_POST))
                         $mail = new PHPMailer(true);
 
                         $mail->isSMTP();
-                        $mail->Host = $email_host; 
-                        $mail->SMTPAuth = true;
-                        $mail->Username = $email_username;
-                        $mail->Password = $email_password;
-                        $mail->SMTPSecure = isset($email_secure) ? $email_secure : '';
-                        $mail->Port = $port;
+                        $mail->Host       = $email_host;
+                        $mail->SMTPAuth   = false;
+                        $mail->SMTPSecure = "";
                         $mail->SMTPAutoTLS = false;
+                        $mail->Port       = $port;
                         $mail->SMTPDebug = 0;
                         $mail->CharSet = 'UTF-8';
 
