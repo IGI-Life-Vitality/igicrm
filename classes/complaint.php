@@ -1218,6 +1218,9 @@ class Complaint
     }
     function sendComplaintSMS($type, $complaintNumber, $data)
     {
+        if (strtolower((string)$type) === 'vatality') {
+            $type = 'Vitality';
+        }
         $feedbackUrl=generateFeedbackUrl($type, $complaintNumber);
         // $data = array(
         //     'c' => $complaintNumber,

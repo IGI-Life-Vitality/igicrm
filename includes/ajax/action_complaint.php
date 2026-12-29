@@ -1949,10 +1949,11 @@ if(isset($_POST))
                 $currentDate = !empty($row['current_date']) ? $row['current_date'] : '';
                 $dateOnly    = $currentDate !== '' ? substr($currentDate, 0, 10) : '';
                 $timeOnly    = (strlen($currentDate) > 10) ? substr($currentDate, 11) : '';
+                $source      = (strtolower((string)$row['source']) === 'vatality') ? 'Vitality' : $row['source'];
 
                 $rows .= '
                         <tr>
-                            <td>'.htmlspecialchars($row['source']).'</td>
+                            <td>'.htmlspecialchars($source).'</td>
                             <td>'.htmlspecialchars($row['complaint_num']).'</td>
                             <td>'.htmlspecialchars($row['customer_name']).'</td>
                             <td>'.htmlspecialchars($row['customer_email']).'</td>

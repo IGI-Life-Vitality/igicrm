@@ -94,10 +94,11 @@
             $currentDate = !empty($row['current_date']) ? $row['current_date'] : '';
             $dateOnly    = $currentDate !== '' ? substr($currentDate, 0, 10) : '';
             $timeOnly    = (strlen($currentDate) > 10) ? substr($currentDate, 11) : '';
+            $source      = (strtolower((string)$row['source']) === 'vatality') ? 'Vitality' : $row['source'];
         ?>
         <tr>
             <td align="center"><?php echo $i++; ?></td>
-            <td align="center"><?php echo $row['source']; ?></td>
+            <td align="center"><?php echo $source; ?></td>
             <td align="center"><?php echo $row['complaint_num']; ?></td>
             <td align="center"><?php echo $row['customer_name']; ?></td>
             <td align="center"><?php echo $row['customer_email']; ?></td>
