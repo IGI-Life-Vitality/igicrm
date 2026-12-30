@@ -52,11 +52,12 @@ if(isset($_POST))
                             </thead>
                             <tbody>';
 
-                            foreach($data as $row)
+                            foreach(is_array($data) ? $data : array() as $row)
                             {                                
+                                $isResolved = isComplaintRowResolved($row);
                                 $output .='<tr>';
                                     $output .='<td>'.$row['complaint_num'].'</td>';
-                                    $output .='<td>'.substr($row['create_date'],0,10).'</td>';
+                                    $output .='<td>'.formatComplaintDate(isset($row['create_date']) ? $row['create_date'] : '', 'Y-m-d', '').'</td>';
                                     $output .='<td>'.$row['policy_num'].'</td>';
                                     $output .='<td>'.$row['customer_name'].'</td>';
                                     $output .='<td>'.$row['response_number'].'</td>';
@@ -66,31 +67,9 @@ if(isset($_POST))
                                     $output .='<td>'.$row['depart'].'</td>';
                                     $output .='<td>'.$row['AssignedTo'].'</td>';
                                     $output .='<td>'.$row['tat'].'</td>';
-                                    $output .='<td>'.$row['cmpStatus'].'</td>';
-                                    $output .='<td>'.substr($row['close_date'],0,10).'</td>';
-                                    // 1st date
-                                    $resolution_date = substr($row['close_date'],0,10);
-
-                                    // 2nd date
-                                    $cdate  = substr($row['create_date'],0,10);
-                                    $date   = strtotime($cdate);
-                                    $tat    = substr($row['tat'],0,1);
-                                    $create_date = strtotime("+$tat day", $date);
-                                    $close_date = date('Y-m-d', $create_date);
-
-                                    if($resolution_date == '0000-00-00')
-                                    {
-                                        $today  = DATE('Y-m-d');
-                                        $start  = date_create($close_date);
-                                        $end    = date_create($today);
-                                        $diff   = date_diff($start,$end);
-                                        $output .='<td>'.$diff->format('%R%a Days').'</td>';
-                                    }
-                                    else
-                                    {
-                                        $re = $objComplaintReport->cmpOverdue($resolution_date, $close_date);
-                                        $output .='<td>'.$re.'</td>';
-                                    }
+                                    $output .='<td>'.($isResolved ? 'Resolved' : complaintStatusLabel($row)).'</td>';
+                                    $output .='<td>'.($isResolved ? formatComplaintCloseDate(isset($row['close_date']) ? $row['close_date'] : '', 'Y-m-d', '') : '').'</td>';
+                                    $output .='<td>'.complaintAgeingOverdueText($row, $objComplaintReport).'</td>';
                                 $output .='</tr>';
                             }
 

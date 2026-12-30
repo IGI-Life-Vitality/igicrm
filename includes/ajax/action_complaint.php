@@ -160,7 +160,7 @@ if(isset($_POST))
                     $email = "haroon.saeed@m3tech.com.pk";
                 }
 
-                $sb ="Dear Customer,<br/><br/>Thank you for contacting IGI Life Insurance. Your complaint has been registered and is in process. Your complaint reference No is:<b> $comp_num</b>, which should be used for further communication with respect to your complaint.<br /><br/>We look forward to serving you better and for any further assistance, you are welcome to contact our call center on UAN: <b>021-111 111 711</b> <br /><br /><br />";
+                $sb ="Dear Customer,<br/><br/>Thank you for contacting IGI Life Insurance. Your complaint has been registered and is in process. Your complaint reference No is:<b> $comp_num</b>, which should be used for further communication with respect to your complaint. We aim to address your complaint in 30 days.<br /><br/>We look forward to serving you better and for any further assistance, you are welcome to contact our call center on UAN: <b>021-111 111 711</b> <br /><br /><br />";
                 $sb .= "Best Regards,<br /><br />";
                 $sb .= "Customer Experience and Conservation Department<br/><br />";
                 $sb .= "Email: services.life@igi.com.pk : Web: www.igilife.com.pk, UAN Number: 021-111-111-711";
